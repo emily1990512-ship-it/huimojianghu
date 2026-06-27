@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="绘墨江湖 — 水墨风格文字武侠RPG，修炼武学、探索江湖、挑战副本">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>⚔️</text></svg>">
+  <title>绘墨江湖</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 独立竹叶装饰 -->
+  <div class="bamboo-leaf leaf-1"></div>
+  <div class="bamboo-leaf leaf-2"></div>
+  <div class="bamboo-leaf leaf-3"></div>
+
+  <!-- 顶部状态栏（两行） -->
+  <header id="header-bar" class="header-bar">
+    <div class="header-row1">
+      <img id="header-avatar" class="avatar-img" src="wuxialihui/player-avatar.png" alt="头像" title="点击切换立绘">
+      <span id="player-name" class="player-name">江湖小虾米</span>
+      <span class="level" id="player-level">等级 1</span>
+      <span class="level" id="player-stage">未习武</span>
+    </div>
+    <div class="header-row2">
+      <div class="hp-bar"><span class="hp-icon">❤️</span><span id="stat-hp">200/200</span></div>
+      <div class="mp-bar"><span class="mp-icon">💧</span><span id="stat-mp">100/100</span></div>
+      <span class="header-spacer"></span>
+      <div class="currency"><span class="potential-icon">📖</span><span id="stat-potential">100</span></div>
+      <div class="currency"><span class="morality-icon">⚖️</span><span id="stat-morality">0</span></div>
+      <div class="currency"><span class="silver-icon">💰</span><span id="stat-silver">500</span></div>
+      <div class="currency"><span class="gold-icon">💎</span><span id="stat-gold">0</span></div>
+    </div>
+  </header>
+
+  <!-- 主视图容器 -->
+  <main id="view-container" class="view-container"></main>
+
+  <!-- 底部导航栏 -->
+  <nav id="nav-bar" class="nav-bar">
+    <button class="nav-btn" data-page="jianghu">江湖</button>
+    <button class="nav-btn" data-page="skill">武学</button>
+    <button class="nav-btn" data-page="equip">装备</button>
+    <button class="nav-btn" data-page="bag">背包</button>
+    <button class="nav-btn" data-page="quest">任务</button>    
+    <button class="nav-btn" data-page="social">社交</button>
+    <button class="nav-btn" data-page="status">角色</button>
+    <button class="nav-btn" data-page="activity">活动</button>
+    <button class="nav-btn" data-page="system">系统</button>
+  </nav>
+
+  <!-- 通用模态框遮罩 -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-container" class="modal-container"></div>
+  </div>
+
+  <!-- Toast 消息容器 -->
+  <div id="toast-container" class="toast-container hidden"></div>
+
+  <!-- 按依赖顺序引入 JS -->
+<!-- 数据模块 -->
+<script src="js/data/core.js"></script>
+<script src="js/data/skills/skills_basic.js"></script>
+<script src="js/data/skills/skills_sword.js"></script>
+<script src="js/data/skills/skills_fist.js"></script>
+<script src="js/data/skills/skills_blade.js"></script>
+<script src="js/data/skills/skills_staff.js"></script>
+<script src="js/data/skills/skills_spear.js"></script>
+<script src="js/data/skills/skills_dart.js"></script>
+<script src="js/data/skills/skills_lightfoot.js"></script>
+<script src="js/data/skills/skills_internal.js"></script>
+<script src="js/data/skills/skills_extra.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/data/monsters.js"></script>
+<script src="js/data/maps.js"></script>
+<script src="js/data/npcs.js"></script>
+<script src="js/data/quests.js"></script>
+<script src="js/data/shops.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/titles.js"></script>
+<script src="js/data/textPools/textPools_battle.js"></script>
+<script src="js/data/textPools/textPools_event.js"></script>
+<script src="js/data/textPools/textPools_quest.js"></script>
+<script src="js/data/textPools/textPools_npc.js"></script>
+<script src="js/data/textPools/textPools_map.js"></script>
+<script src="js/data/textPools/textPools_system.js"></script>
+<script src="js/data/textPools/skillText_sword.js"></script>
+<script src="js/data/textPools/skillText_fist.js"></script>
+<script src="js/data/textPools/skillText_blade.js"></script>
+<script src="js/data/textPools/skillText_staff.js"></script>
+<script src="js/data/textPools/skillText_spear.js"></script>
+<script src="js/data/textPools/skillText_dart.js"></script>
+<script src="js/data/goals.js"></script>
+<script src="js/data/socialData.js"></script>
+<script src="js/data/balance.js"></script>
+<script src="js/data/masteryData.js"></script>
+  <script src="js/data/spiritEyes.js"></script>
+  <script src="js/data/sectLore.js"></script>
+  <script src="js/data/acupoints.js"></script>
+  <script src="js/data/spiritTrials.js"></script>
+  <script src="js/data/combatStyles.js"></script>
+  <script src="js/data/roguelikeBuffs.js"></script>
+  <script src="js/data/v3_data.js"></script>
+<script src="js/data.js"></script>   <!-- 组装文件 -->
+  <script src="js/utils.js"></script>
+  <script src="js/engine.js"></script>
+<script src="js/ui/core/ToastManager.js"></script>
+<script src="js/ui/core/ModalManager.js"></script>
+<script src="js/ui/pages/SystemPage.js"></script>
+<script src="js/ui/pages/StatusPage.js"></script> 
+<script src="js/ui/pages/BagPage.js"></script> 
+<script src="js/ui/pages/SkillPage.js"></script> 
+<script src="js/ui/pages/JianghuPage.js"></script>
+<script src="js/ui/pages/ActivityPage.js"></script>
+<script src="js/ui/pages/QuestPage.js"></script>
+<script src="js/ui/pages/GoalPage.js"></script>
+<script src="js/ui/pages/SocialPage.js"></script>
+<script src="js/ui/pages/EquipPage.js"></script>
+<script src="js/ui/managers/SectTrialManager.js"></script>
+<script src="js/ui/managers/GatherManager.js"></script>
+<script src="js/ui/managers/AchievementManager.js"></script>
+<script src="js/ui/managers/EventManager.js"></script>
+<script src="js/ui/managers/ShopManager.js"></script>
+<script src="js/ui/managers/battle/BattleUtils.js"></script>
+<script src="js/ui/managers/battle/BattleStatus.js"></script>
+<script src="js/ui/managers/battle/BattleUI.js"></script>
+<script src="js/ui/managers/battle/BattleCore.js"></script>
+<script src="js/ui/managers/battle/BattleAI.js"></script>
+<script src="js/ui/managers/battle/BattleRewards.js"></script>
+<script src="js/ui/managers/WeatherManager.js"></script>
+<script src="js/ui/managers/WorldEventManager.js"></script>
+<script src="js/ui/managers/DialogueManager.js"></script>
+<script src="js/ui/managers/BattleManager.js"></script>
+<script src="js/ui/managers/TravelManager.js"></script>
+<script src="js/ui/managers/TutorialManager.js"></script>
+<script src="js/ui/managers/GoalManager.js"></script>
+<script src="js/ui/managers/EnhanceManager.js"></script>
+<script src="js/ui.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/data/npcIdentities.js"></script>
+<script src="js/api.js"></script>
+  <script src="js/jianghu.js"></script>
+  <script src="js/improvements_phase4_5.js"></script>
+<script src="js/engine_v3.js"></script>
+  <script src="js/DEBUG_TOOLS.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
